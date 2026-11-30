@@ -11,11 +11,6 @@ import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Opens JDBC connections using the settings in db.properties.
- * The file is looked for in two places: the project folder (next to pom.xml),
- * then src/main/resources (which NetBeans copies onto the classpath).
- */
 public final class DBConnection {
     private static final Pattern URL_PATTERN = Pattern.compile("^(jdbc:mysql://[^/?]+)/([^?]*)(\\?.*)?$");
     private static final Pattern DB_NAME = Pattern.compile("[A-Za-z0-9_]+");
@@ -24,14 +19,13 @@ public final class DBConnection {
 
     private DBConnection() { }
 
-    /** Connection to the school database. */
+
     public static synchronized Connection get() throws SQLException {
         Properties p = props();
         return DriverManager.getConnection(p.getProperty("db.url"),
                 p.getProperty("db.user"), p.getProperty("db.password", ""));
     }
 
-    /** Connection to the MySQL server itself (no database selected), used to create the database. */
     public static synchronized Connection getServer() throws SQLException {
         Properties p = props();
         String[] parts = split(p.getProperty("db.url"));
@@ -39,12 +33,10 @@ public final class DBConnection {
                 p.getProperty("db.user"), p.getProperty("db.password", ""));
     }
 
-    /** The database name taken from db.url, e.g. "school_db". */
     public static synchronized String databaseName() throws SQLException {
         return split(props().getProperty("db.url"))[1];
     }
 
-    /** Splits a URL into {server part, database name, query string including '?' or ""}. */
     static String[] split(String url) throws SQLException {
         Matcher m = url == null ? null : URL_PATTERN.matcher(url.trim());
         if (m == null || !m.matches() || !DB_NAME.matcher(m.group(2)).matches()) {
