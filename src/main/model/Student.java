@@ -3,7 +3,6 @@ package com.mycompany.schoolmanagement.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A student with the courses they are enrolled in and the grades they have received. */
 public class Student {
     private final String id;
     private String name;
