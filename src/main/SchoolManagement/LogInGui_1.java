@@ -60,7 +60,7 @@ public class LogInGui_1 extends JFrame implements ActionListener {
             add(demo);
         }
 
-        getRootPane().setDefaultButton(logi);   // pressing Enter logs in
+        getRootPane().setDefaultButton(logi);  
     }
 
     @Override
@@ -77,7 +77,7 @@ public class LogInGui_1 extends JFrame implements ActionListener {
 
             Ui.run(this, () -> {
                 if (AppContext.repo().authenticate(username, password)) {
-                    AppContext.service();          // load students/courses/grades from the database
+                    AppContext.service();  
                     new MainGui_1().setVisible(true);
                     this.dispose();
                 } else {
