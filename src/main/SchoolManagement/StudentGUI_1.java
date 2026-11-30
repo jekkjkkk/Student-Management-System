@@ -1,5 +1,3 @@
-// Student Gui (add / update / delete / search / show all, saved to MySQL)
-
 package com.mycompany.schoolmanagement;
 
 import com.mycompany.schoolmanagement.model.Student;
