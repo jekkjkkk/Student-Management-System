@@ -5,7 +5,6 @@ import com.mycompany.schoolmanagement.exception.SmsException;
 import java.awt.Component;
 import javax.swing.JOptionPane;
 
-/** Small helper so every button handler reports errors in a dialog instead of crashing. */
 final class Ui {
     private Ui() { }
 
