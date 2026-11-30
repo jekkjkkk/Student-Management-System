@@ -13,7 +13,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Non-persistent repository for demo mode (no MySQL) and for tests. */
 public class InMemoryRepository implements Repository {
     private final List<Student> students = new ArrayList<>();
     private final List<Course> courses = new ArrayList<>();
