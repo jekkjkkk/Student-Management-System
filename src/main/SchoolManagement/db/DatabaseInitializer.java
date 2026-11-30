@@ -4,11 +4,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- * Creates the database and tables on startup if they do not exist yet, so nobody has to run
- * sql/schema.sql by hand. Every statement is CREATE ... IF NOT EXISTS, so it is safe to run on
- * every launch and never touches existing data. (sql/schema.sql holds the same definitions.)
- */
+
 public final class DatabaseInitializer {
     private DatabaseInitializer() { }
 
@@ -53,7 +49,6 @@ public final class DatabaseInitializer {
             + "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE)"
     };
 
-    /** @throws SQLException if MySQL is unreachable, the login is wrong, or the user may not create databases */
     public static void ensureSchema() throws SQLException {
         String db = DBConnection.databaseName();          // already validated: letters, digits, underscore
         try (Connection server = DBConnection.getServer(); Statement st = server.createStatement()) {
