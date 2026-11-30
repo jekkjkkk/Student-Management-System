@@ -14,7 +14,7 @@ public class RegisGui_1 extends JFrame implements ActionListener {
 
     private JLabel Fname, Pass1, Pass, User, title;
     private JTextField User1, Fname1;
-    private JPasswordField Pass2, Pass3;     // were plain JTextFields, so passwords showed on screen
+    private JPasswordField Pass2, Pass3; 
     private JButton sub, back;
 
     RegisGui_1() {
@@ -52,7 +52,7 @@ public class RegisGui_1 extends JFrame implements ActionListener {
         Pass2.setBounds(160, 125, 150, 25);
         add(Pass2);
 
-        Pass1 = new JLabel("Confirm Password: ");    // was a second "Enter a Password"
+        Pass1 = new JLabel("Confirm Password: "); 
         Pass1.setBounds(30, 165, 120, 25);
         add(Pass1);
 
@@ -62,7 +62,7 @@ public class RegisGui_1 extends JFrame implements ActionListener {
 
         sub = new JButton("Submit");
         sub.setBounds(30, 205, 95, 25);
-        sub.addActionListener(this);                // Submit had no listener before
+        sub.addActionListener(this); 
         add(sub);
 
         back = new JButton("Back");
