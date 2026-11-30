@@ -2,7 +2,6 @@ package com.mycompany.schoolmanagement.model;
 
 import java.time.LocalDate;
 
-/** One attendance entry: a student's status in a course on a given day. */
 public class AttendanceRecord {
     public enum Status { PRESENT, LATE, ABSENT }
 
