@@ -6,7 +6,6 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/** Salted SHA-256 hashing so passwords are never stored in plain text. */
 public final class PasswordUtil {
     private static final SecureRandom RNG = new SecureRandom();
 
