@@ -95,7 +95,6 @@ public class CourseGUI_1 extends JFrame implements ActionListener {
 
         courseTable = new JTable(courseModel);
         courseTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // clicking a row copies it into the text fields, ready to update or delete
         courseTable.getSelectionModel().addListSelectionListener(ev -> {
             int r = courseTable.getSelectedRow();
             if (!ev.getValueIsAdjusting() && r >= 0) {
