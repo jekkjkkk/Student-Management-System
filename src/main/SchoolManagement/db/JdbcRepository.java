@@ -17,7 +17,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** MySQL implementation using plain JDBC and prepared statements. */
 public class JdbcRepository implements Repository {
 
     private interface SqlAction<T> {
