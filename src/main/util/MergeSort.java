@@ -3,7 +3,6 @@ package com.mycompany.schoolmanagement.util;
 import java.util.Comparator;
 import java.util.List;
 
-/** Stable merge sort, O(n log n). Used to order student names, course lists and rankings. */
 public final class MergeSort {
     private MergeSort() { }
 
